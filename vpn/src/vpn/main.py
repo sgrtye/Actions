@@ -76,9 +76,11 @@ def main() -> None:
                 print("Already checked in today. Exiting.")
                 return
 
-            page.wait_for_selector("#checkin-div > a")
-            element = page.locator("#checkin-div > a")
+            print("Attempting to claim daily reward...")
+            page.wait_for_selector("#checkin-div")
+            element = page.locator("#checkin-div")
             element.click()
+            print("Clicked on daily reward button.")
 
             page.wait_for_timeout(TIMEOUT)
 
