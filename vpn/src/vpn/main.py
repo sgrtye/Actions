@@ -60,7 +60,7 @@ def verify_status(page) -> bool:
 
 def failed_attempt(e: Exception) -> None:
     url: str = f"https://api.telegram.org/bot{TELEBOT_TOKEN}/sendMessage"
-    payload: dict[str, str] = {"chat_id": TELEBOT_USER, "text": f"Error: {repr(e)}"}
+    payload: dict[str, str] = {"chat_id": TELEBOT_USER, "text": f"Error: {e!r}"}
     requests.post(url, json=payload)
 
 
