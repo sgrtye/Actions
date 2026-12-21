@@ -64,10 +64,12 @@ def main() -> None:
                 print("Already checked in today. Exiting.")
                 return
 
-            print("Attempting to claim daily reward...")
+            print("Force clicking the check-in button...")
             page.locator("#checkin-div > a").click(force=True)
-            print("Clicked on daily reward button.")
+            page.wait_for_timeout(TIMEOUT)
 
+            print("Clicking the check-in button...")
+            page.locator("#checkin-div > a").click()
             page.wait_for_timeout(TIMEOUT)
 
             if verify_status(page):
