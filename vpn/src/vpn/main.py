@@ -40,18 +40,6 @@ def VPN_login(page) -> None:
     print("Logged in")
     page.wait_for_timeout(TIMEOUT)
 
-    if (
-        page.query_selector(
-            "#popup-ann-modal > div > div > div.modal-footer.bg-whitesmoke.br > button"
-        )
-        is not None
-    ):
-        print("Popup window detected")
-        page.wait_for_selector(
-            "#popup-ann-modal > div > div > div.modal-footer.bg-whitesmoke.br > button"
-        ).click()
-        page.wait_for_timeout(TIMEOUT)
-
 
 def verify_status(page) -> bool:
     status = page.wait_for_selector("#checkin-div").inner_text()
@@ -77,9 +65,7 @@ def main() -> None:
                 return
 
             print("Attempting to claim daily reward...")
-            page.wait_for_selector("#checkin-div")
-            element = page.locator("#checkin-div")
-            element.click()
+            page.locator("#checkin-div > a").click(force=True)
             print("Clicked on daily reward button.")
 
             page.wait_for_timeout(TIMEOUT)
